@@ -1,0 +1,93 @@
+body {
+  font-family: system-ui, sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+  padding: 0;
+}
+.container {
+  max-width: 650px;
+  margin: 30px auto;
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+h1 {
+  text-align: center;
+  margin-bottom: 1em;
+}
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 600;
+}
+input, select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+button {
+  margin-top: 20px;
+  width: 100%;
+  background: #0078ff;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+button:hover {
+  background: #005fcc;
+}
+.output {
+  margin-top: 20px;
+  background: #f8fafc;
+  padding: 10px 15px;
+  border-radius: 8px;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+.table-container {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th, td {
+  padding: 8px;
+  text-align: right;
+  border-bottom: 1px solid #ddd;
+}
+th {
+  background-color: #f0f0f0;
+  text-align: center;
+}
+#csvBtn {
+  background: #00b894;
+  margin-top: 10px;
+}
+#csvBtn:hover {
+  background: #009b7c;
+}
+.increment-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.increment-row input, .increment-row select {
+  flex: 1;
+}
+.increment-row button {
+  background: #e74c3c;
+  width: auto;
+  padding: 4px 10px;
+}
+.increment-row button:hover {
+  background: #c0392b;
+}

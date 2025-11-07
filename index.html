@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Incremental EMI Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>💸 Incremental EMI Calculator</h1>
+
+    <div class="form">
+      <label>Loan Amount (₹)</label>
+      <input id="principal" type="number" value="800000" />
+
+      <label>Annual Interest Rate (%)</label>
+      <input id="rate" type="number" value="9" step="0.01" />
+
+      <label>Starting EMI (₹)</label>
+      <input id="emi" type="number" value="10000" />
+
+      <h3>EMI Increment Mode</h3>
+      <label><input type="radio" name="mode" value="continuous" checked> Continuous Increment</label>
+      <label><input type="radio" name="mode" value="custom"> Custom Schedule</label>
+      <label><input type="radio" name="mode" value="goal"> Goal-Based Target Payoff</label>
+
+      <!-- Continuous Increment -->
+      <div id="continuousBox">
+        <label>Increment Type</label>
+        <select id="incrementType">
+          <option value="flat">Flat ₹</option>
+          <option value="percent">Percent %</option>
+        </select>
+
+        <label>Increment Value</label>
+        <input id="incrementValue" type="number" value="1000" />
+
+        <label>Increase For (Years)</label>
+        <input id="incrementYears" type="number" value="5" />
+      </div>
+
+      <!-- Custom Increment Schedule -->
+      <div id="customBox" style="display:none;">
+        <div id="incrementTable"></div>
+        <button id="addIncrementRow" type="button">➕ Add Increment</button>
+      </div>
+
+      <!-- Goal-Based Payoff -->
+      <div id="goalBox" style="display:none;">
+        <label>Target Payoff Duration</label>
+        <div style="display:flex; gap:10px;">
+          <input id="goalYears" type="number" value="5" placeholder="Years" />
+          <input id="goalMonths" type="number" value="0" placeholder="Months" />
+        </div>
+
+        <label>Increment Type</label>
+        <select id="goalType">
+          <option value="flat">Flat ₹ per year</option>
+          <option value="percent">% per year</option>
+        </select>
+      </div>
+
+      <button id="calcBtn">Calculate</button>
+      <button id="csvBtn" style="display:none;">⬇️ Download CSV</button>
+    </div>
+
+    <div id="summary" class="output"></div>
+
+    <canvas id="chartBalance"></canvas>
+    <canvas id="chartBreakdown"></canvas>
+
+    <h3>📅 Yearly Breakdown</h3>
+    <div class="table-container">
+      <table id="breakdownTable">
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>EMI (₹)</th>
+            <th>Interest Paid (₹)</th>
+            <th>Principal Paid (₹)</th>
+            <th>Remaining Balance (₹)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
